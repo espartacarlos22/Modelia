@@ -1,0 +1,634 @@
+@media only screen and (max-width: 259px) and (min-width: 1px) {
+  /* Clase cambiar estilo de caja que contiene todo el html de una modal */
+  .boxExecute {
+    border: 1px solid gray;
+    border-radius: 10px;
+    padding: 25px !important;
+    width: 90%;
+  }
+
+  /* Clase para botón ejecutar */
+  .buttonExecute {
+    background-color: #3c78f2;
+    color: white;
+    margin-top: 30px;
+    max-width: 55vw;
+    max-height: 10vw;
+    min-width: 40vw;
+    min-height: 8vw;
+    padding-left: 10px;
+    border-radius: 10px;
+    font-size: calc(0.56rem + 0.56vw);
+  }
+
+  /* Clase para dar tamaño al titulo de una modal (confirmar una operación) */
+  .tittleOperation {
+    font-size: calc(0.65rem + 0.65vw);
+  }
+
+  /* Clase para dar tamaño al titulo del monto (input write operation) */
+  .tittleMount {
+    margin-top: 12px;
+    color: white;
+    font-size: calc(0.55rem + 0.55vw);
+  }
+
+  /* Clase para icono de cerrar operación */
+  .iconCloseOperation {
+    background-color: rgba(60, 120, 242, 0.3);
+    font-size: calc(0.6rem + 0.6vw);
+    border: 1px rgba(60, 120, 242, 1) solid;
+    transform: translate(12px, -12px);
+  }
+
+  /* Clase hover para icono de cerrar operación */
+  .iconCloseOperation:hover {
+    background-color: rgba(60, 120, 242, 0.6);
+    font-size: calc(0.6rem + 0.6vw);
+    border: 1px rgba(60, 120, 242, 1) solid;
+  }
+
+  /* Clase para letra icono de cerrar operación */
+  .iconCloseFont {
+    font-size: calc(0.65rem + 0.65vw);
+    font-weight: bolder;
+  }
+
+  /* Clase para dar estilo al botón de confirmar operación */
+  .buttonConfirm {
+    background-color: #3c78f2;
+    color: white;
+    margin-top: 35px;
+    min-width: 46vw;
+    max-width: 46vw;
+    max-height: 6vw;
+    min-height: 2vw;
+    padding-top: 4.5vw;
+    padding-bottom: 4.5vw;
+    padding-left: 16px;
+    border-radius: 10px;
+    font-size: calc(0.55rem + 0.55vw);
+  }
+
+  /* Clase para dar estilo al icono del botón de confirmar operación */
+  .iconButtonConfirm {
+    margin-left: 5px;
+    font-size: calc(0.60rem + 0.60vw) !important; 
+  }
+
+  /* Clase para dar estilo al input text de la operación*/
+  .textFieldExecute {
+    margin-top: 20px !important;
+    background-color: #191b23 !important;
+    padding-left: 10px !important;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+    border-radius: 6px !important;
+  }
+}
+
+@media only screen and (max-width: 399px) and (min-width: 260px) {
+  /* Clase cambiar estilo de caja que contiene todo el html de una modal */
+  .boxExecute {
+    border: 1px solid gray;
+    border-radius: 10px;
+    padding: 25px !important;
+    width: 90%;
+  }
+
+  /* Clase para botón ejecutar */
+  .buttonExecute {
+    background-color: #3c78f2;
+    color: white;
+    margin-top: 30px;
+    max-width: 55vw;
+    max-height: 10vw;
+    min-width: 40vw;
+    min-height: 8vw;    
+    padding-left: 10px;
+    border-radius: 10px;
+    font-size: calc(0.56rem + 0.56vw);
+  }
+
+  /* Clase para dar tamaño al titulo de una modal (confirmar una operación) */
+  .tittleOperation {
+    font-size: calc(0.65rem + 0.65vw);
+  }
+
+  /* Clase para dar tamaño al titulo del monto (input write operation) */
+  .tittleMount {
+    margin-top: 12px;
+    color: white;
+    font-size: calc(0.55rem + 0.55vw);
+  }
+
+  /* Clase para icono de cerrar operación */
+  .iconCloseOperation {
+    background-color: rgba(60, 120, 242, 0.3);
+    font-size: calc(0.6rem + 0.6vw);
+    border: 1px rgba(60, 120, 242, 1) solid;
+    transform: translate(12px, -12px);
+  }
+
+  /* Clase hover para icono de cerrar operación */
+  .iconCloseOperation:hover {
+    background-color: rgba(60, 120, 242, 0.6);
+    font-size: calc(0.6rem + 0.6vw);
+    border: 1px rgba(60, 120, 242, 1) solid;
+  }
+
+  /* Clase para letra icono de cerrar operación */
+  .iconCloseFont {
+    font-size: calc(0.65rem + 0.65vw);
+    font-weight: bolder;
+  }
+
+  /* Clase para dar estilo al botón de confirmar operación */
+  .buttonConfirm {
+    background-color: #3c78f2;
+    color: white;
+    margin-top: 35px;
+    min-width: 40vw;
+    max-width: 40vw;
+    max-height: 3vw;
+    min-height: 3vw;
+    padding-top: 5.8vw;
+    padding-bottom: 5.8vw;
+    padding-left: 15px;
+    border-radius: 10px;
+    font-size: calc(0.55rem + 0.55vw);
+  }
+
+  /* Clase para dar estilo al icono del botón de confirmar operación */
+  .iconButtonConfirm {
+    margin-left: 2px;
+    font-size: calc(0.60rem + 0.60vw) !important; 
+  }
+
+  /* Clase para dar estilo al input text de la operación*/
+  .textFieldExecute {
+    margin-top: 20px !important;
+    background-color: #191b23 !important;
+    padding-left: 10px !important;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+    border-radius: 6px !important;
+  }
+}
+
+@media only screen and (max-width: 799px) and (min-width: 400px) {
+  /* Clase cambiar estilo de caja que contiene todo el html de una modal */
+  .boxExecute {
+    border: 1px solid gray;
+    border-radius: 10px;
+    padding: 30px !important;
+    width: 75%;
+  }
+
+  /* Clase para botón ejecutar */
+  .buttonExecute {
+    background-color: #3c78f2;
+    color: white;
+    margin-top: 40px;
+    max-width: 40vw;
+    max-height: 15vw;
+    min-width: 25vw;
+    min-height: 5vw;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    padding-left: 10px;
+    border-radius: 10px;
+    font-size: calc(0.6rem + 0.6vw);
+  }
+
+  /* Clase para dar tamaño al titulo de una modal (confirmar una operación) */
+  .tittleOperation {
+    font-size: calc(0.72rem + 0.72vw);
+  }
+
+  /* Clase para dar tamaño al titulo del monto (input write operation) */
+  .tittleMount {
+    margin-top: 12px;
+    color: white;
+    font-size: calc(0.62rem + 0.62vw);
+  }
+
+  /* Clase para icono de cerrar operación */
+  .iconCloseOperation {
+    background-color: rgba(60, 120, 242, 0.3);
+    font-size: calc(0.6rem + 0.6vw);
+    border: 1px rgba(60, 120, 242, 1) solid;
+    transform: translate(10px, -10px);
+  }
+
+  /* Clase hover para icono de cerrar operación */
+  .iconCloseOperation:hover {
+    background-color: rgba(60, 120, 242, 0.6);
+    font-size: calc(0.6rem + 0.6vw);
+    border: 1px rgba(60, 120, 242, 1) solid;
+  }
+
+  /* Clase para letra icono de cerrar operación */
+  .iconCloseFont {
+    font-size: calc(0.72rem + 0.72vw);
+    font-weight: bolder;
+  }
+
+  /* Clase para dar estilo al botón de confirmar operación */
+  .buttonConfirm {
+    background-color: #3c78f2;
+    color: white;
+    margin-top: 35px;       
+    padding-top: 1.2vw;
+    padding-bottom: 1.2vw;
+    padding-left: 15px;
+    border-radius: 10px;
+    font-size: calc(0.62rem + 0.62vw);
+  }
+
+  /* Clase para dar estilo al icono del botón de confirmar operación */
+  .iconButtonConfirm {
+    margin-left: 2px;
+    font-size: calc(0.60rem + 0.60vw) !important; 
+  }
+
+  /* Clase para dar estilo al input text de la operación*/
+  .textFieldExecute {
+    margin-top: 20px !important;
+    background-color: #191b23 !important;
+    padding-left: 10px !important;
+    padding-top: 9px !important;
+    padding-bottom: 9px !important;
+    border-radius: 6px !important;
+  }
+}
+
+@media only screen and (max-width: 1199px) and (min-width: 800px) {
+  /* Clase cambiar estilo de caja que contiene todo el html de una modal */
+  .boxExecute {
+    border: 1px solid gray;
+    border-radius: 10px;
+    padding: 30px !important;
+    width: 45%;
+  }
+
+  /* Clase para botón ejecutar */
+  .buttonExecute {
+    background-color: #3c78f2;
+    color: white;
+    margin-top: 40px;
+    max-width: 45vw;
+    max-height: 10vw;
+    min-width: 20vw;
+    min-height: 4vw;
+    padding-left: 10px;
+    border-radius: 10px;
+    font-size: calc(0.6rem + 0.6vw);
+  }
+
+  /* Clase para dar tamaño al titulo de una modal (confirmar una operación) */
+  .tittleOperation {
+    font-size: calc(0.65rem + 0.65vw);
+  }
+
+  /* Clase para dar tamaño al titulo del monto (input write operation) */
+  .tittleMount {
+    margin-top: 12px;
+    color: white;
+    font-size: calc(0.53rem + 0.53vw);
+  }
+
+  /* Clase para icono de cerrar operación */
+  .iconCloseOperation {
+    background-color: rgba(60, 120, 242, 0.3);
+    font-size: calc(0.6rem + 0.6vw);
+    border: 1px rgba(60, 120, 242, 1) solid;
+    transform: translate(10px, -10px);
+  }
+
+  /* Clase hover para icono de cerrar operación */
+  .iconCloseOperation:hover {
+    background-color: rgba(60, 120, 242, 0.6);
+    font-size: calc(0.6rem + 0.6vw);
+    border: 1px rgba(60, 120, 242, 1) solid;
+  }
+
+  /* Clase para letra icono de cerrar operación */
+  .iconCloseFont {
+    font-size: calc(0.67rem + 0.67vw);
+    font-weight: bolder;
+  }
+
+  /* Clase para dar estilo al botón de confirmar operación */
+  .buttonConfirm {
+    background-color: #3c78f2;
+    color: white;
+    margin-top: 35px;
+    min-width: 18vw;
+    max-width: 18vw;
+    padding-top: 0.8vw;
+    padding-bottom: 0.8vw;
+    padding-left: 15px;
+    border-radius: 10px;
+    font-size: calc(0.53rem + 0.53vw);
+  }
+
+  /* Clase para dar estilo al icono del botón de confirmar operación */
+  .iconButtonConfirm {
+    margin-left: 2px;
+    font-size: calc(0.60rem + 0.60vw) !important; 
+  }
+
+  /* Clase para dar estilo al input text de la operación*/
+  .textFieldExecute {
+    margin-top: 20px !important;
+    background-color: #191b23 !important;
+    padding-left: 10px !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+    border-radius: 6px !important;
+  }
+}
+
+@media only screen and (max-width: 1599px) and (min-width: 1200px) {
+  /* Clase cambiar estilo de caja que contiene todo el html de una modal */
+  .boxExecute {
+    border: 1px solid gray;
+    border-radius: 10px;
+    padding: 30px !important;
+    width: 33%;
+  }
+
+  /* Clase para botón ejecutar */
+  .buttonExecute {
+    background-color: #3c78f2;
+    color: white;
+    margin-top: 50px;
+    max-width: 45vw;
+    max-height: 6vw;
+    min-width: 20vw;
+    min-height: 2vw;
+    padding-left: 10px;
+    border-radius: 10px;
+    font-size: calc(0.6rem + 0.6vw);
+  }
+
+  /* Clase para dar tamaño al titulo de una modal (confirmar una operación) */
+  .tittleOperation {
+    font-size: calc(0.63rem + 0.63vw);
+  }
+
+  /* Clase para dar tamaño al titulo del monto (input write operation) */
+  .tittleMount {
+    margin-top: 12px;
+    color: white;
+    font-size: calc(0.49rem + 0.49vw);
+  }
+
+  /* Clase para icono de cerrar operación */
+  .iconCloseOperation {
+    background-color: rgba(60, 120, 242, 0.3);
+    font-size: calc(0.6rem + 0.6vw);
+    border: 1px rgba(60, 120, 242, 1) solid;
+    transform: translate(10px, -10px);
+  }
+
+  /* Clase hover para icono de cerrar operación */
+  .iconCloseOperation:hover {
+    background-color: rgba(60, 120, 242, 0.6);
+    font-size: calc(0.6rem + 0.6vw);
+    border: 1px rgba(60, 120, 242, 1) solid;
+  }
+
+  /* Clase para letra icono de cerrar operación */
+  .iconCloseFont {
+    font-size: calc(0.65rem + 0.65vw);
+    font-weight: bolder;
+  }
+
+  /* Clase para dar estilo al botón de confirmar operación */
+  .buttonConfirm {
+    background-color: #3c78f2;
+    color: white;
+    margin-top: 35px;
+    min-width: 12vw;
+    max-width: 12vw;
+    padding-top: 0.5vw;
+    padding-bottom: 0.5vw;
+    padding-left: 15px;
+    border-radius: 10px;
+    font-size: calc(0.49rem + 0.49vw);
+  }
+
+  /* Clase para dar estilo al icono del botón de confirmar operación */
+  .iconButtonConfirm {
+    margin-left: 2px;
+    font-size: calc(0.51rem + 0.51vw) !important; 
+  }
+
+  /* Clase para dar estilo al input text de la operación*/
+  .textFieldExecute {
+    margin-top: 20px !important;
+    background-color: #191b23 !important;
+    padding-left: 10px !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+    border-radius: 6px !important;
+  }
+}
+
+@media only screen and (max-width: 1999px) and (min-width: 1600px) {
+  /* Clase cambiar estilo de caja que contiene todo el html de una modal */
+  .boxExecute {
+    border: 1px solid gray;
+    border-radius: 10px;
+    padding: 30px !important;
+    width: 28%;
+  }
+
+  /* Clase para botón ejecutar */
+  .buttonExecute {
+    background-color: #3c78f2;
+    color: white;
+    margin-top: 60px;
+    max-width: 45vw;
+    max-height: 6vw;
+    min-width: 20vw;
+    min-height: 2vw;
+    padding-left: 10px;
+    border-radius: 10px;
+    font-size: calc(0.6rem + 0.6vw);
+  }
+
+  /* Clase para dar tamaño al titulo de una modal (confirmar una operación) */
+  .tittleOperation {
+    font-size: calc(0.6rem + 0.6vw);
+  }
+
+  /* Clase para dar tamaño al titulo del monto (input write operation) */
+  .tittleMount {
+    margin-top: 12px;
+    color: white;
+    font-size: calc(0.45rem + 0.45vw);
+  }
+
+  /* Clase para icono de cerrar operación */
+  .iconCloseOperation {
+    background-color: rgba(60, 120, 242, 0.3);
+    font-size: calc(0.65rem + 0.65vw);
+    border: 1px rgba(60, 120, 242, 1) solid;
+    transform: translate(10px, -10px);
+  }
+
+  /* Clase hover para icono de cerrar operación */
+  .iconCloseOperation:hover {
+    background-color: rgba(60, 120, 242, 0.6);
+    font-size: calc(0.6rem + 0.6vw);
+    border: 1px rgba(60, 120, 242, 1) solid;
+  }
+
+  /* Clase para letra icono de cerrar operación */
+  .iconCloseFont {
+    font-size: calc(0.6rem + 0.6vw);
+    font-weight: bolder;
+  }
+
+  /* Clase para dar estilo al botón de confirmar operación */
+  .buttonConfirm {
+    background-color: #3c78f2;
+    color: white;
+    margin-top: 35px;
+    min-width: 10vw;
+    max-width: 10vw;   
+    padding-top: 0.35vw;
+    padding-bottom: 0.35vw;
+    padding-left: 15px;
+    border-radius: 10px;
+    font-size: calc(0.48rem + 0.48vw);
+  }
+
+  /* Clase para dar estilo al icono del botón de confirmar operación */
+  .iconButtonConfirm {
+    margin-left: 2px;
+    font-size: calc(0.52rem + 0.52vw) !important; 
+  }
+
+  /* Clase para dar estilo al input text de la operación*/
+  .textFieldExecute {
+    margin-top: 20px !important;
+    background-color: #191b23 !important;
+    padding-left: 10px !important;
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+    border-radius: 6px !important;
+  }
+}
+
+@media only screen and (min-width: 2000px) {
+  /* Clase cambiar estilo de caja que contiene todo el html de una modal */
+  .boxExecute {
+    border: 1px solid gray;
+    border-radius: 10px;
+    padding: 30px !important;
+    width: 28%;
+  }
+
+  /* Clase para botón ejecutar */
+  .buttonExecute {
+    background-color: #3c78f2;
+    color: white;
+    margin-top: 60px;
+    max-width: 45vw;
+    max-height: 6vw;
+    min-width: 20vw;
+    min-height: 2vw;    
+    padding-left: 10px;
+    border-radius: 10px;
+    font-size: calc(0.6rem + 0.6vw);
+  }
+
+  /* Clase para dar tamaño al titulo de una modal (confirmar una operación) */
+  .tittleOperation {
+    font-size: calc(0.6rem + 0.6vw);
+  }
+
+  /* Clase para dar tamaño al titulo del monto (input write operation) */
+  .tittleMount {
+    margin-top: 12px;
+    color: white;
+    font-size: calc(0.45rem + 0.45vw);
+  }
+
+  /* Clase para icono de cerrar operación */
+  .iconCloseOperation {
+    background-color: rgba(60, 120, 242, 0.3);
+    font-size: calc(0.65rem + 0.65vw);
+    border: 1px rgba(60, 120, 242, 1) solid;
+    transform: translate(10px, -10px);
+  }
+
+  /* Clase hover para icono de cerrar operación */
+  .iconCloseOperation:hover {
+    background-color: rgba(60, 120, 242, 0.6);
+    font-size: calc(0.6rem + 0.6vw);
+    border: 1px rgba(60, 120, 242, 1) solid;
+  }
+
+  /* Clase para letra icono de cerrar operación */
+  .iconCloseFont {
+    font-size: calc(0.6rem + 0.6vw);
+    font-weight: bolder;
+  }
+
+  /* Clase para dar estilo al botón de confirmar operación */
+  .buttonConfirm {
+    background-color: #3c78f2;
+    color: white;
+    margin-top: 35px;
+    min-width: 10vw;
+    max-width: 10vw;    
+    padding-top: 0.35vw;
+    padding-bottom: 0.35vw;
+    padding-left: 15px;
+    border-radius: 10px;
+    font-size: calc(0.48rem + 0.48vw);
+  }
+
+  /* Clase para dar estilo al icono del botón de confirmar operación */
+  .iconButtonConfirm {
+    margin-left: 2px;
+    font-size: calc(0.48rem + 0.48vw);  
+  }
+
+  /* Clase para dar estilo al input text de la operación*/
+  .textFieldExecute {
+    margin-top: 20px !important;
+    background-color: #191b23 !important;
+    padding-left: 10px !important;
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+    border-radius: 6px !important;
+  }
+}
+
+.modalExecute {
+  backdrop-filter: blur(12px);
+}
+
+/* Clase cambiar color de botón ejecutar en el arbitraje manual */
+.buttonExecute:hover {
+  background-color: #3f5cdb;
+  color: '#fff';
+}
+
+/* Clase cambiar color de botón ejecutar en el arbitraje manual */
+.buttonConfirm:hover {
+  background-color: #3f5cdb;
+  color: '#fff';
+}
+
+/* Clase para dar estilo al span que contiene el botón de confirmar operación (se centra botón)*/
+.spanButtonConfirm {
+  display: flex;
+  justify-content: center;
+}
