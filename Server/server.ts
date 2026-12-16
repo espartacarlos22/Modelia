@@ -1,20 +1,75 @@
 import { createClient } from '@supabase/supabase-js';
+import express from 'express';
 
-const supabaseUrl = 'https://tytutdqgfaxipvqefmmh.supabase.co';
-const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR5dHV0ZHFnZmF4aXB2cWVmbW1oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDk3Nzc3NDQsImV4cCI6MjA2NTM1Mzc0NH0.jfRq0hN3hKXGJcp1S8EuRrDShr9dOIyZOO5n7ZOAO5I';
+const supabaseUrl = 'https://avizdlphhdbnvwbuqgzh.supabase.co';
+const supabaseKey =
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF2aXpkbHBoaGRibnZ3YnVxZ3poIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUxMzU3NDAsImV4cCI6MjExMDcxMTc0MH0.IdiT4WInZNuv1v8jdvlrcv_ASo7vFS9f4yRfhYokiXs';
 
 const supabase = createClient(supabaseUrl, supabaseKey);
 
-/** 
- * Función para obtener usuario por identificación
- */
+// ========================================
+// CONFIGURACIÓN DEL SERVIDOR EXPRESS
+// ========================================
+
+const app = express();
+
+app.use(express.json());
+
+// ========================================
+// REGISTRAR USUARIO
+// ========================================
+
+export async function realizaRegistroUsuario(tabla: string, datos: Record<string, any>) {
+  const { aceptaMayorEdad, aceptaTerminos, ...datosSinCampos } = datos;
+
+  const datosRegistro = {
+    ...datosSinCampos,
+    rol: 'Modelo',
+    estado: 'Activo',
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    codigoEstudio: null
+  };
+
+  const { data, error } = await supabase.from(tabla).insert([datosRegistro]).select();
+
+  if (error) {
+    throw error;
+  }
+
+  return data;
+}
+
+// Endpoint HTTP para registrar usuario
+
+app.post('/realizaRegistroUsuario', async (req, res) => {
+  try {
+    console.log('Datos recibidos:', req.body);
+
+    const resultado = await realizaRegistroUsuario('Usuarios', req.body);
+
+    res.status(200).json({
+      exito: true,
+      datos: resultado,
+    });
+  } catch (error: unknown) {
+    console.error('Error al registrar usuario:', error);
+
+    const mensaje =
+      error instanceof Error ? error.message : 'Error desconocido al registrar usuario';
+
+    res.status(500).json({
+      exito: false,
+      mensaje,
+    });
+  }
+});
+
+// ========================================
+// OBTENER USUARIO POR EMAIL
+// ========================================
 
 export async function obtenerUsuarios(email: string) {
-  const { data, error } = await supabase
-    .from('Usuarios')
-    .select('*')
-    .eq('email', email)
-    .single();
+  const { data, error } = await supabase.from('Usuarios').select('*').eq('email', email).single();
 
   if (error) {
     console.error('Error al obtener usuarios:', error.message);
@@ -25,9 +80,9 @@ export async function obtenerUsuarios(email: string) {
   return data;
 }
 
-/** 
- * Función para obtener consultar referidos de primer nivel
- */
+// ========================================
+// OBTENER REFERIDO
+// ========================================
 
 export async function obtenerReferido(idUsuario: any) {
   const { data, error } = await supabase
@@ -45,35 +100,34 @@ export async function obtenerReferido(idUsuario: any) {
   return data;
 }
 
-/** 
- * Función para obtener datos de una tabla
- */
+// ========================================
+// OBTENER DATOS DE UNA TABLA
+// ========================================
 
-export async function obtenerDatosOperacionesArbitraje(tabla: any, campoLlave: string, idUsuario: any) {
-  const { data, error } = await supabase
-    .from(tabla)
-    .select('*')
-    .eq(campoLlave, idUsuario) 
+export async function obtenerDatosOperacionesArbitraje(
+  tabla: string,
+  campoLlave: string,
+  idUsuario: any,
+) {
+  const { data, error } = await supabase.from(tabla).select('*').eq(campoLlave, idUsuario);
 
   if (error) {
-    -console.error('Error al obtener datos:', error.message);
-  } else {
-    // console.log('Datos:', data);
+    console.error('Error al obtener datos:', error.message);
   }
 
   return data;
 }
 
-/** 
- * Función para actualizar operación de un usuario al finalizar el arbitraje
- */
+// ========================================
+// ACTUALIZAR DATOS AL FINALIZAR OPERACIÓN
+// ========================================
 
 export async function actualizarDatosFinOperacion(email: string, newData: Record<string, any>) {
   const { data, error } = await supabase
     .from('Usuarios')
     .update(newData)
     .eq('email', email)
-    .select(); // Esto te devuelve el usuario actualizado (opcional)
+    .select();
 
   if (error) {
     console.error('Error al actualizar usuario:', error.message);
@@ -81,12 +135,13 @@ export async function actualizarDatosFinOperacion(email: string, newData: Record
   }
 
   console.log('Usuario actualizado:', data);
+
   return data;
 }
 
-/*
-* Función para actualizar campos en la base de datos al inicar la operación de arbitraje
-*/
+// ========================================
+// ACTUALIZAR DATOS AL INICIAR OPERACIÓN
+// ========================================
 
 export async function actualizarDatosIniciaOperacion(idUser: any, newData: Record<string, any>) {
   const { data, error } = await supabase.rpc('actualizar_datos_inicia_arbitraje', {
@@ -94,7 +149,7 @@ export async function actualizarDatosIniciaOperacion(idUser: any, newData: Recor
     valueroi: newData.roiOperacion,
     horafinaloperation: newData.fechaFinOperacion,
     ultimovaloroperado: newData.ultimoValorOperado,
-    pendingoperation: newData.valorEnOperacion
+    pendingoperation: newData.valorEnOperacion,
   });
 
   if (error) {
@@ -105,50 +160,31 @@ export async function actualizarDatosIniciaOperacion(idUser: any, newData: Recor
   return { ok: true, data };
 }
 
-/*
-* Función para insertar registros en una tabla de la base de datos
-*/
-
-export async function insertarNuevoRegistro(tabla: string, datos: Record<string, any>) {
-  const { data, error } = await supabase
-    .from(tabla)
-    .insert([datos]) // Se pasa como array de objetos
-     // .select(); // Opcional: devuelve el nuevo registro insertado
-
-  if (error) {
-    return error;
-  }
-
-  return data;
-}
-
-/*
-* Función para sumar saldos de forma concurrente en un solo id desde múltiples usuario
-*/
+// ========================================
+// ACTUALIZAR SALDO AL TERMINAR OPERACIÓN
+// ========================================
 
 export async function actualizarSaldoTerminoOperacion(idUser: any, cantidadAsumar: any) {
-
   const { data, error } = await supabase.rpc('actualizar_saldo_termina_operacion', {
     emailuser: idUser,
-    cantidad: cantidadAsumar
+    cantidad: cantidadAsumar,
   });
 
   if (error) {
-    // console.error('Error al actualizar usuario:', error.message);
     return { ok: false, error: error.message };
   }
 
   return { ok: true, data };
 }
 
-/*
-* Función para sumar saldos de forma concurrente en un solo id desde múltiples usuario
-*/
+// ========================================
+// SUMAR SALDO
+// ========================================
 
 export async function sumarSaldo(idUser: any, cantidadAsumar: any) {
   const { data, error } = await supabase.rpc('sumar_saldo_de_referido_a_referente', {
     idusuario: idUser,
-    cantidad: cantidadAsumar
+    cantidad: cantidadAsumar,
   });
 
   if (error) {
@@ -159,46 +195,46 @@ export async function sumarSaldo(idUser: any, cantidadAsumar: any) {
   return { ok: true, data };
 }
 
-/**
- * Consulta los referidos inferiores hasta el nivel 3 desde una función RPC
- * @param idUser UUID del usuario que desea ver sus referidos
- * @returns Array de referidos con idUser, Nombre, idReferidoPor, saldoTotal y nivel
- */
+// ========================================
+// OBTENER REFERIDOS INFERIORES
+// ========================================
 
 export async function obtenerReferidos(idUser: string) {
-  const { data, error } = await supabase
-    .rpc('obtener_referidos_niveles_inferiores', {
-      id_user_app: idUser
-    });
+  const { data, error } = await supabase.rpc('obtener_referidos_niveles_inferiores', {
+    id_user_app: idUser,
+  });
 
   if (error) {
     console.error('Error al obtener referidos:', error.message);
     return null;
   }
 
-  // Ya viene como objeto, no hace falta parsear
   return data;
 }
 
-/**
- * Consulta los referidos superiores hasta el nivel 3 desde una función RPC
- * @param idUser UUID del usuario que desea ver sus referidos
- * @returns Array de referidos con idUser, Nombre, idReferidoPor y nivel
- */
+// ========================================
+// OBTENER REFERENTES SUPERIORES
+// ========================================
 
 export async function obtenerReferentes(idUser: string) {
-  const { data, error } = await supabase
-    .rpc('obtener_referidos_niveles_superiores', {
-      id_user_app: idUser
-    });
+  const { data, error } = await supabase.rpc('obtener_referidos_niveles_superiores', {
+    id_user_app: idUser,
+  });
 
   if (error) {
-    console.error('Error al obtener referidos:', error.message);
+    console.error('Error al obtener referentes:', error.message);
     return null;
   }
 
-  // Ya viene como objeto, no hace falta parsear
   return data;
 }
 
-// obtenerReferidosSuperiores
+// ========================================
+// INICIAR SERVIDOR EXPRESS
+// ========================================
+
+const PORT = 3001;
+
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Servidor Express ejecutándose en puerto ${PORT}`);
+});

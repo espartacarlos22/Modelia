@@ -90,7 +90,7 @@ const routes: RouteObject[] = [
 ];
 
 const options: { basename: string } = {
-  basename: '/cryptoarb',
+  basename: '/modelia',
 };
 
 const router = createBrowserRouter(routes, options);
